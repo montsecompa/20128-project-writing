@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,
+ viewport-fit=cover">
+<title>20128 Review game scoreboard</title>
+<style>
+:root{
+  --navy:#253760; --blue:#4173B0; --light:#EAF0F8; --tint:#F3F7FC;
+  --ink:#1F2A3D; --grey:#5A6B85; --pale:#B9C8DE; --amber:#E8A33D;
+  --gold:#C9A227; --bg:#FFFFFF;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--bg); color:var(--ink);
+  font:400 18px/1.4 "Segoe UI",Calibri,system-ui,sans-serif}
+.band{background:var(--navy); color:#fff; padding:14px 20px;
+  display:flex; justify-content:space-between; align-items:baseline; gap:16px}
+.band b{font-size:20px}
+.band span{color:var(--pale); font-size:15px}
+main{padding:18px 20px 40px}
+table{border-collapse:collapse; width:100%; table-layout:fixed}
+th,td{padding:8px 6px; text-align:center; border-bottom:1px solid var(--light)}
+th{font-size:14px; color:var(--navy); text-transform:uppercase;
+  letter-spacing:.4px; font-weight:700; vertical-align:bottom}
+th small{display:block; font-weight:400; text-transform:none;
+  letter-spacing:0; color:var(--grey); font-size:12px}
+th:first-child,td:first-child{text-align:left; width:19%}
+td.tot{width:10%}
+input[type=number],input[type=text],select{
+  width:100%; padding:8px 4px; font:inherit; font-size:19px; text-align:center;
+  border:1px solid var(--pale); border-radius:8px; background:#fff;
+  color:var(--ink); -moz-appearance:textfield}
+input[type=text]{text-align:left; font-weight:600; color:var(--navy)}
+input::-webkit-outer-spin-button,input::-webkit-inner-spin-button{
+  -webkit-appearance:none; margin:0}
+input:focus,select:focus{outline:2px solid var(--blue); border-color:var(--blue)}
+select{font-size:15px; padding:7px 2px}
+.total{font-size:30px; font-weight:700; color:var(--navy)}
+tr.lead td{background:#FFFBEF}
+tr.lead .total{color:var(--gold)}
+tr.lead td:first-child input{color:var(--gold)}
+.jok{background:var(--tint)}
+.bar{display:flex; gap:12px; align-items:center; margin:18px 0 6px;
+  flex-wrap:wrap}
+button{font:inherit; padding:10px 16px; border-radius:9px; cursor:pointer;
+  border:1px solid var(--pale); background:#fff; color:var(--navy)}
+button.warn{border-color:#E3B9B4; color:#8E2F24}
+.note{color:var(--grey); font-size:15px; margin:10px 0 0}
+.rank{display:grid; grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:12px; margin-top:22px}
+.card{border:1px solid var(--light); border-radius:14px; padding:14px 16px;
+  background:var(--tint)}
+.card b{display:block; font-size:15px; color:var(--grey);
+  text-transform:uppercase; letter-spacing:.5px}
+.card .n{font-size:34px; font-weight:700; color:var(--navy); line-height:1.1}
+.card .t{font-size:19px; color:var(--navy); font-weight:600}
+.card.one{background:#FFFBEF; border-color:#EADFB5}
+@media (max-width:760px){
+  body{font-size:16px}
+  th{font-size:12px} th small{display:none}
+  input[type=number],select{font-size:16px; padding:6px 2px}
+  .total{font-size:22px}
+}
+</style>
+</head>
+<body>
+<div class="band"><b>20128 Review game</b><span>Scoreboard &middot; six rounds
+ &middot; joker doubles one</span></div>
+<main>
+<table>
+  <thead>
+    <tr>
+      <th>Team</th>
+      <th>R1<small>rapid fire /24</small></th>
+      <th>R2<small>objectives /18</small></th>
+      <th>R3<small>money /30</small></th>
+      <th>R4<small>permits /36</small></th>
+      <th>R5<small>pitch /40</small></th>
+      <th>Joker<small>doubles one</small></th>
+      <th>R6<small>wager &plusmn;30</small></th>
+      <th class="tot">Total</th>
+    </tr>
+  </thead>
+  <tbody id="body"></tbody>
+</table>
+
+<div class="bar">
+  <button id="demo">Fill with example scores</button>
+  <button id="reset" class="warn">Clear everything</button>
+  <span class="note">Scores save in this browser, so you can close the tab
+    between rounds.</span>
+</div>
+
+<div class="rank" id="rank"></div>
+<p class="note">The joker doubles that team's score in the round they chose,
+  declared before the round starts. The wager is added or subtracted after the
+  last question and cannot be doubled.</p>
+</main>
+<script>
+const KEY = "uib20128.scoreboard.v1";
+const ROUNDS = ["r1", "r2", "r3", "r4", "r5"];
+const N = 6;
+let state;
+
+function blank() {
+  return Array.from({length: N}, (_, i) => ({
+    name: "Team " + (i + 1), r1: "", r2: "", r3: "", r4: "", r5: "",
+    joker: "", wager: ""
+  }));
+}
+function load() {
+  try {
+    const raw = localStorage.getItem(KEY);
+    if (raw) {
+      const got = JSON.parse(raw);
+      if (Array.isArray(got) && got.length === N) return got;
+    }
+  } catch (e) {}
+  return blank();
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
+}
+const num = (v) => { const n = parseFloat(v); return isNaN(n) ? 0 : n; };
+
+function total(t) {
+  let s = 0;
+  ROUNDS.forEach(r => { s += num(t[r]) * (t.joker === r ? 2 : 1); });
+  return s + num(t.wager);
+}
+
+function cell(tag, team, key, extra) {
+  const el = document.createElement(tag);
+  if (tag === "input") {
+    el.type = extra; el.value = team[key];
+    if (extra === "number") el.step = "1";
+    el.addEventListener("input", () => {
+      team[key] = el.value; save(); paint();
+    });
+  }
+  return el;
+}
+
+function build() {
+  const body = document.getElementById("body");
+  body.textContent = "";
+  state.forEach((team) => {
+    const tr = document.createElement("tr");
+    tr.dataset.team = team.name;
+    const td0 = document.createElement("td");
+    td0.appendChild(cell("input", team, "name", "text"));
+    tr.appendChild(td0);
+    ROUNDS.forEach(r => {
+      const td = document.createElement("td");
+      td.dataset.round = r;
+      td.appendChild(cell("input", team, r, "number"));
+      tr.appendChild(td);
+    });
+    const tdj = document.createElement("td");
+    const sel = document.createElement("select");
+    [["", "none"], ["r1", "R1"], ["r2", "R2"], ["r3", "R3"], ["r4", "R4"],
+     ["r5", "R5"]].forEach(([v, t]) => {
+      const o = document.createElement("option");
+      o.value = v; o.textContent = t; sel.appendChild(o);
+    });
+    sel.value = team.joker;
+    sel.addEventListener("change", () => {
+      team.joker = sel.value; save(); paint();
+    });
+    tdj.appendChild(sel); tr.appendChild(tdj);
+    const tdw = document.createElement("td");
+    tdw.appendChild(cell("input", team, "wager", "number"));
+    tr.appendChild(tdw);
+    const tdt = document.createElement("td");
+    tdt.className = "tot";
+    const sp = document.createElement("span");
+    sp.className = "total"; tdt.appendChild(sp); tr.appendChild(tdt);
+    body.appendChild(tr);
+  });
+}
+
+function paint() {
+  const rows = [...document.querySelectorAll("#body tr")];
+  const totals = state.map(total);
+  const best = Math.max(...totals, 0);
+  rows.forEach((tr, i) => {
+    tr.querySelector(".total").textContent = totals[i];
+    tr.classList.toggle("lead", totals[i] === best && best > 0);
+    ROUNDS.forEach(r => {
+      tr.querySelector('td[data-round="' + r + '"]')
+        .classList.toggle("jok", state[i].joker === r);
+    });
+  });
+  const order = state.map((t, i) => ({t, v: totals[i]}))
+                     .sort((a, b) => b.v - a.v);
+  const rank = document.getElementById("rank");
+  rank.textContent = "";
+  order.forEach((o, i) => {
+    const d = document.createElement("div");
+    d.className = "card" + (i === 0 && o.v > 0 ? " one" : "");
+    const b = document.createElement("b"); b.textContent = "#" + (i + 1);
+    const t = document.createElement("div");
+    t.className = "t"; t.textContent = o.t.name;
+    const n = document.createElement("div");
+    n.className = "n"; n.textContent = o.v;
+    d.append(b, t, n); rank.appendChild(d);
+  });
+}
+
+document.getElementById("reset").addEventListener("click", () => {
+  state = blank(); save(); build(); paint();
+});
+document.getElementById("demo").addEventListener("click", () => {
+  const ex = [[18, 12, 21, 24, 30], [21, 15, 18, 30, 26], [14, 9, 24, 18, 34],
+              [19, 14, 15, 27, 28], [22, 11, 27, 21, 22], [16, 16, 12, 24, 36]];
+  state.forEach((t, i) => {
+    ROUNDS.forEach((r, k) => { t[r] = ex[i][k]; });
+    t.joker = ["r4", "r5", "r3", "", "r1", "r5"][i];
+    t.wager = [20, -15, 30, 10, -25, 0][i];
+  });
+  save(); build(); paint();
+});
+
+state = load();
+build();
+paint();
+</script>
+</body>
+</html>
