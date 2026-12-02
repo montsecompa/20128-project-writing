@@ -1,0 +1,299 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,
+ viewport-fit=cover">
+<title>20128 Review game, round 1</title>
+<style>
+:root{
+  --navy:#253760; --blue:#4173B0; --light:#EAF0F8; --tint:#F3F7FC;
+  --ink:#1F2A3D; --grey:#5A6B85; --pale:#B9C8DE; --amber:#E8A33D;
+  --good:#1F8A4C; --bad:#C0392B; --bg:#FFFFFF; --card:#FFFFFF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:var(--bg); color:var(--ink);
+  font:400 17px/1.45 "Segoe UI",Calibri,system-ui,-apple-system,sans-serif;
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+.band{
+  background:var(--navy); color:#fff;
+  padding:14px max(16px,env(safe-area-inset-right,0px)) 14px
+          max(16px,env(safe-area-inset-left,0px));
+  display:flex; justify-content:space-between; align-items:baseline; gap:12px;
+}
+.band b{font-size:17px; letter-spacing:.2px}
+.band span{color:var(--pale); font-size:14px}
+main{
+  max-width:720px; margin:0 auto;
+  padding:20px max(16px,env(safe-area-inset-left,0px)) 40px
+          max(16px,env(safe-area-inset-right,0px));
+}
+h1{font-size:26px; line-height:1.2; margin:0 0 10px; color:var(--navy)}
+h2{font-size:20px; margin:26px 0 8px; color:var(--navy)}
+p{margin:0 0 12px}
+.muted{color:var(--grey)}
+.card{
+  background:var(--card); border:1px solid var(--light); border-radius:14px;
+  padding:18px; margin:0 0 16px;
+}
+.rules li{margin:0 0 6px}
+label.team{display:block; font-weight:600; margin:14px 0 6px; color:var(--navy)}
+input[type=text]{
+  width:100%; padding:13px 14px; font-size:18px; font-family:inherit;
+  border:2px solid var(--pale); border-radius:10px; background:#fff;
+  color:var(--ink);
+}
+input[type=text]:focus{outline:none; border-color:var(--blue)}
+button{font-family:inherit}
+.go{
+  display:block; width:100%; margin-top:16px; padding:16px;
+  font-size:19px; font-weight:700; color:#fff; background:var(--navy);
+  border:0; border-radius:10px; cursor:pointer;
+}
+.go:disabled{background:var(--pale); cursor:not-allowed}
+.toggle{display:flex; align-items:center; gap:10px; margin-top:14px;
+  color:var(--grey); font-size:15px}
+.toggle input{width:20px; height:20px}
+.meta{display:flex; justify-content:space-between; align-items:center;
+  font-size:14px; color:var(--grey); margin-bottom:8px}
+.tag{background:var(--light); color:var(--navy); border-radius:999px;
+  padding:3px 10px; font-size:13px; font-weight:600}
+.bar{height:6px; background:var(--light); border-radius:999px;
+  overflow:hidden; margin-bottom:18px}
+.bar i{display:block; height:100%; background:var(--blue); width:100%;
+  transition:width .25s linear}
+.bar.warn i{background:var(--amber)}
+.stem{font-size:20px; line-height:1.35; font-weight:600; color:var(--navy);
+  margin:0 0 16px}
+.opt{
+  display:flex; gap:12px; width:100%; text-align:left; margin:0 0 10px;
+  padding:14px; font-size:17px; line-height:1.35; color:var(--ink);
+  background:var(--tint); border:2px solid var(--light); border-radius:12px;
+  cursor:pointer;
+}
+.opt:hover{border-color:var(--blue)}
+.opt .k{font-weight:700; color:var(--blue); min-width:18px}
+.opt.pick{border-color:var(--navy); background:var(--light)}
+.opt[disabled]{cursor:default}
+.score{font-size:64px; font-weight:700; color:var(--navy); line-height:1;
+  margin:4px 0 2px}
+.code{font-size:34px; font-weight:700; letter-spacing:3px; color:var(--blue);
+  font-family:"Consolas",ui-monospace,monospace}
+.rowline{display:flex; justify-content:space-between; gap:12px;
+  padding:7px 0; border-bottom:1px solid var(--light); font-size:15px}
+.rev{border-left:4px solid var(--good); padding:10px 0 10px 14px;
+  margin:0 0 14px}
+.rev.no{border-left-color:var(--bad)}
+.rev .q{font-weight:600; color:var(--navy)}
+.rev .a{font-size:15px; margin-top:4px}
+.rev .w{font-size:15px; color:var(--grey); margin-top:4px}
+.foot{color:var(--grey); font-size:14px; margin-top:24px}
+@media (max-width:420px){ .stem{font-size:19px} .score{font-size:54px} }
+</style>
+</head>
+<body>
+<div class="band"><b>20128 Review game</b><span>Round 1 &middot; rapid
+ fire</span></div>
+<main>
+  <section id="start">
+    <h1>Round 1: rapid fire</h1>
+    <div class="card">
+      <ul class="rules">
+        <li>24 questions, <b>40 seconds</b> each.</li>
+        <li>One phone per team. Agree the answer, then tap it.</li>
+        <li>No going back, and the clock does not stop.</li>
+        <li>At the end the page gives you a <b>score and a code</b>. Read both
+            out for the scoreboard.</li>
+      </ul>
+      <label class="team" for="team">Team name</label>
+      <input id="team" type="text" maxlength="24" autocomplete="off"
+             placeholder="e.g. Team 3">
+      <label class="toggle"><input id="practice" type="checkbox">
+        Practice mode: no timer, no code</label>
+      <button class="go" id="begin" disabled>Start</button>
+    </div>
+    <p class="muted foot">Revising on your own later? Tick practice mode and
+      take it as many times as you like.</p>
+  </section>
+
+  <section id="play" hidden>
+    <div class="meta"><span id="count"></span><span class="tag"
+      id="unit"></span></div>
+    <div class="bar" id="bar"><i id="fill"></i></div>
+    <p class="stem" id="stem"></p>
+    <div id="opts"></div>
+  </section>
+
+  <section id="done" hidden>
+    <h1>Finished</h1>
+    <div class="card">
+      <p class="muted" id="who"></p>
+      <div class="score"><span id="pts"></span> <span style="font-size:24px;
+        color:var(--grey)">/ 24</span></div>
+      <p class="muted">Verification code</p>
+      <div class="code" id="code"></div>
+      <p class="muted foot" id="codenote">Read the score and the code out to
+        your lecturer.</p>
+    </div>
+    <h2>By topic</h2>
+    <div class="card" id="bytopic"></div>
+    <h2>Every question</h2>
+    <div id="review"></div>
+    <button class="go" id="again">Take it again</button>
+  </section>
+</main>
+<script>
+const Q = [{"u": "U2 Objectives", "q": "A group writes “Produce a final report” as its first specific objective. What is wrong with it?", "o": ["It belongs in the budget, not the objectives", "Nothing, a report is a legitimate objective", "It is a deliverable, not the change the project produces", "It should say how many pages the report will have"], "a": 2, "w": "A deliverable is something you hand over. An objective names the change that handing it over produces."}, {"u": "U2 Objectives", "q": "Which of these is a specific objective rather than an activity?", "o": ["Buy two GPS units and a quadrat", "Reduce the cover of Caulerpa cylindracea on the monitored transects by 20 per cent", "Write the monitoring protocol", "Carry out twelve transects in Cala Blava"], "a": 1, "w": "An activity is work you do. An objective states a measurable change in the world outside the project."}, {"u": "U2 Indicators", "q": "An indicator is only usable at the end of the project if you wrote three things down at the start. Which three?", "o": ["Baseline, target and source", "Budget line, supplier and invoice number", "A graph, a table and a photograph", "Title, author and date"], "a": 0, "w": "Without the baseline you cannot say anything changed, and without the source nobody can check the number."}, {"u": "U3 Invoicing", "q": "A consultancy invoices a town council 5,000 euro for an environmental report. What IVA does the invoice carry?", "o": ["Zero, public bodies are exempt", "4 per cent, the reduced rate", "10 per cent, the reduced rate", "21 per cent, the general rate"], "a": 3, "w": "Consultancy is an ordinary professional service at the general rate. The client being a public body changes nothing."}, {"u": "U3 Invoicing", "q": "An association gives talks in schools and also sells a workbook to the pupils. What is the IVA position?", "o": ["Both the talks and the workbooks are exempt", "The talks can be exempt as education, but goods supplied for consideration are excluded and carry IVA", "Neither is exempt, because the association charges a price", "Both carry IVA at the reduced rate for culture"], "a": 1, "w": "Article 20.Uno.9 of the IVA law exempts the teaching itself. Letter d) excludes goods supplied for consideration."}, {"u": "U3 Invoicing", "q": "A self-employed biologist invoices a company for professional services. What retention normally appears on the invoice?", "o": ["19 per cent, the rate used for rent", "No retention, that is only for employees", "15 per cent IRPF, or 7 per cent in the first years of activity", "21 per cent IRPF in every case"], "a": 2, "w": "The company withholds the IRPF and pays it to Hacienda on your behalf, through modelo 111."}, {"u": "U3 Funding", "q": "What is the main difference between a grant and a service contract?", "o": ["A grant supports your project and you justify the spending; a contract buys a defined result and you are paid for delivering it", "There is no real difference, only the paperwork changes", "A grant is public money and a contract is private money", "A grant is smaller than a contract"], "a": 0, "w": "It changes who sets the objectives. In a contract the client does."}, {"u": "U1 Professional framework", "q": "Why would a graduate biologist register with the professional association?", "o": ["It gives automatic access to public employment", "It is compulsory for anyone holding a biology degree", "It replaces the need for professional liability insurance", "Some administrations and clients require a registered professional to sign a technical report"], "a": 3, "w": "Registration is about who may sign and take responsibility for a technical document."}, {"u": "U4 Competences", "q": "A job advert asks for evidence of project management. What is the strongest thing to put in the CV?", "o": ["A named project with your role, its dates, its budget and its result", "The sentence “excellent organisational skills”", "The grade you obtained in this subject", "A list of the software you can use"], "a": 0, "w": "Competence is shown by a verifiable case, not by an adjective."}, {"u": "U6 Technology", "q": "What does TRL 1 to 3 describe?", "o": ["A product already being sold", "Basic principles and proof of concept in the laboratory", "A prototype validated in its real environment", "The pilot production line"], "a": 1, "w": "TRL 9 is the other end: the system proven in the operational environment."}, {"u": "U6 Patents", "q": "Which of these destroys the novelty of an invention?", "o": ["Describing it in a grant proposal submitted to a funder", "Filing the patent application before publishing", "Signing a confidentiality agreement with a company", "Presenting the result at a conference before filing"], "a": 3, "w": "Any public disclosure before filing counts, including your own poster."}, {"u": "U7 Environmental assessment", "q": "A project listed in Annex I of the environmental assessment law goes through which procedure?", "o": ["No assessment, Annex I is the exempt list", "Simplified environmental impact assessment", "Ordinary environmental impact assessment", "A municipal licence only"], "a": 2, "w": "Annex II is the one that goes through the simplified procedure."}, {"u": "U7 Authorisations", "q": "You need to sample a protected species in the Balearics. What should you plan for?", "o": ["No authorisation if the sampling is for a university", "A verbal permission from the site manager", "Up to five months for the authorisation, and silence means refused", "Two weeks, and silence means granted"], "a": 2, "w": "Negative silence means no answer is a refusal. Ask early or the fieldwork season is gone."}, {"u": "U7 Authorisations", "q": "Royal Decree 630/2013 is the catalogue of what?", "o": ["Invasive alien species", "Endangered species of the Balearics", "Waste classification codes", "Protected natural spaces"], "a": 0, "w": "It governs what you may not release, transport or trade."}, {"u": "U7 Consultancy", "q": "What distinguishes a consultancy project from a research project?", "o": ["Consultancy is always shorter", "A client with a problem, a deadline and a budget, where success is a decision the client can defend", "Consultancy uses worse methods", "Consultancy never publishes"], "a": 1, "w": "The same biologist does both. The vocabulary and the deadlines change."}, {"u": "U8 Educational projects", "q": "Before running an activity with school pupils you must hold which document?", "o": ["Registration with the professional association", "An insurance policy naming the school", "A teaching qualification", "A negative certificate from the Central Register of Sex Offenders"], "a": 3, "w": "It is required for any habitual work with minors, inside or outside a school."}, {"u": "U8 Data", "q": "From what age can a minor in Spain consent to the processing of their own personal data?", "o": ["12", "14", "16", "18"], "a": 1, "w": "Below 14 you need the consent of the parent or guardian, in writing."}, {"u": "U9 Cooperation", "q": "In a cooperation proposal, what does sustainability mean?", "o": ["That the project uses recycled materials", "That the budget is balanced", "That the result keeps working after the funding ends, with somebody locally responsible for it", "That the project is certified under an environmental standard"], "a": 2, "w": "Funders read this section to see whether they are buying a result or a dependency."}, {"u": "Closing", "q": "Twelve workshops delivered to 300 pupils is an example of what?", "o": ["An output", "An indicator of impact", "An impact", "An outcome"], "a": 0, "w": "The outcome is what changed for those pupils. The impact is what lasts after the funding stops."}, {"u": "Closing", "q": "A budget line ends the project 30 per cent over what you proposed. What does the financial report need?", "o": ["A new invoice issued to the funder", "The line removed from the report", "Nothing, the total is what matters", "A written justification of the deviation, and the reallocation agreed with the funder"], "a": 3, "w": "Most funders allow movement between lines up to a limit, in writing, and before you spend."}, {"u": "Closing", "q": "Which of these is a usable lesson learned?", "o": ["The weather was bad during the fieldwork", "We should have communicated better", "Permits took five months, so in the next project the application goes in before the proposal is submitted", "The team worked very well together"], "a": 2, "w": "A lesson learned names what somebody will do differently, and when."}, {"u": "Dissemination", "q": "A dissemination plan says its audience is “the general public”. What is the problem?", "o": ["It should say “stakeholders” instead", "The general public is not an audience: you need named groups, each with its own channel and message", "It should be written in three languages", "Nothing, that is the widest possible reach"], "a": 1, "w": "An audience you cannot name is an audience you cannot reach or count."}, {"u": "Presentations", "q": "In a 90 second pitch, what belongs in the first fifteen seconds?", "o": ["The methods and the sampling design", "The budget and the funding source", "Your name, degree and year of study", "The problem and who has it"], "a": 3, "w": "If the room does not know whose problem it is, nothing after that lands."}, {"u": "Communication", "q": "A student writes to a lecturer: “Hola! Oye, necesito que me mandes...”. What is the main fault?", "o": ["No subject line, no greeting naming the person, and no identification of who is writing or about which subject", "It does not include a deadline", "It is too short", "It is in Spanish"], "a": 0, "w": "The register matters, but what actually stops the reply is an email nobody can file or answer."}];
+const SEC = 40;
+const KEY = "uib20128.review.r1";
+const LET = "abcd";
+let team = "", practice = false, i = 0, answers = [], tick = null, left = 0;
+
+const $ = (id) => document.getElementById(id);
+const save = () => { try { localStorage.setItem(KEY,
+  JSON.stringify({team, practice, i, answers})); } catch (e) {} };
+const wipe = () => { try { localStorage.removeItem(KEY); } catch (e) {} };
+
+$("team").addEventListener("input", () => {
+  $("begin").disabled = $("team").value.trim().length < 2;
+});
+$("begin").addEventListener("click", () => {
+  team = $("team").value.trim();
+  practice = $("practice").checked;
+  i = 0; answers = [];
+  $("start").hidden = true; $("play").hidden = false;
+  render();
+});
+$("again").addEventListener("click", () => { wipe(); location.reload(); });
+
+function render() {
+  const q = Q[i];
+  $("count").textContent = "Question " + (i + 1) + " of " + Q.length;
+  $("unit").textContent = q.u;
+  $("stem").textContent = q.q;
+  const box = $("opts");
+  box.textContent = "";
+  q.o.forEach((text, k) => {
+    const b = document.createElement("button");
+    b.className = "opt";
+    b.innerHTML = '<span class="k">' + LET[k].toUpperCase() + '</span>';
+    const s = document.createElement("span");
+    s.textContent = text;
+    b.appendChild(s);
+    b.addEventListener("click", () => choose(k, b));
+    box.appendChild(b);
+  });
+  startClock();
+  save();
+}
+
+function startClock() {
+  clearInterval(tick);
+  if (practice) { $("bar").hidden = true; return; }
+  $("bar").hidden = false;
+  left = SEC * 10;
+  $("fill").style.width = "100%";
+  $("bar").classList.remove("warn");
+  tick = setInterval(() => {
+    left -= 1;
+    $("fill").style.width = Math.max(0, (left / (SEC * 10)) * 100) + "%";
+    if (left === 100) $("bar").classList.add("warn");
+    if (left <= 0) { clearInterval(tick); choose(-1, null); }
+  }, 100);
+}
+
+function choose(k, el) {
+  clearInterval(tick);
+  if (el) {
+    el.classList.add("pick");
+    [...document.querySelectorAll(".opt")].forEach(b => b.disabled = true);
+  }
+  answers[i] = k;
+  setTimeout(() => {
+    i += 1;
+    if (i < Q.length) { render(); } else { finish(); }
+  }, el ? 220 : 0);
+}
+
+function hash(s) {
+  let h = 2166136261;
+  for (let n = 0; n < s.length; n++) {
+    h ^= s.charCodeAt(n);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+}
+
+function finish() {
+  wipe();
+  $("play").hidden = true; $("done").hidden = false;
+  let pts = 0;
+  const byUnit = {};
+  Q.forEach((q, n) => {
+    const ok = answers[n] === q.a;
+    if (ok) pts += 1;
+    const u = q.u;
+    byUnit[u] = byUnit[u] || [0, 0];
+    byUnit[u][1] += 1;
+    if (ok) byUnit[u][0] += 1;
+  });
+  $("who").textContent = team;
+  $("pts").textContent = pts;
+  const letters = "0123456789ABCDEFGHIJKLMNO";
+  if (practice) {
+    $("code").textContent = "practice";
+    $("codenote").textContent = "Practice run, so there is no code to report.";
+  } else {
+    const raw = team.toLowerCase() + "|" + answers.join(",");
+    const h = hash(raw).toString(36).toUpperCase().slice(-3).padStart(3, "X");
+    $("code").textContent = h + "-" + letters[pts];
+  }
+  const bt = $("bytopic");
+  bt.textContent = "";
+  Object.keys(byUnit).forEach(u => {
+    const d = document.createElement("div");
+    d.className = "rowline";
+    const a = document.createElement("span"); a.textContent = u;
+    const b = document.createElement("span");
+    b.textContent = byUnit[u][0] + " / " + byUnit[u][1];
+    b.style.fontWeight = "600";
+    b.style.color = byUnit[u][0] === byUnit[u][1] ? "var(--good)"
+                                                  : "var(--navy)";
+    d.append(a, b); bt.appendChild(d);
+  });
+  const rev = $("review");
+  rev.textContent = "";
+  Q.forEach((q, n) => {
+    const ok = answers[n] === q.a;
+    const d = document.createElement("div");
+    d.className = "rev" + (ok ? "" : " no");
+    const t = document.createElement("div");
+    t.className = "q"; t.textContent = (n + 1) + ". " + q.q;
+    const a = document.createElement("div");
+    a.className = "a";
+    a.innerHTML = "<b>" + (ok ? "Correct" : "Answer") + ":</b> " +
+      LET[q.a].toUpperCase() + ". ";
+    const sp = document.createElement("span"); sp.textContent = q.o[q.a];
+    a.appendChild(sp);
+    const w = document.createElement("div");
+    w.className = "w"; w.textContent = q.w;
+    d.append(t, a, w); rev.appendChild(d);
+  });
+  window.scrollTo(0, 0);
+}
+
+try {
+  const old = JSON.parse(localStorage.getItem(KEY) || "null");
+  if (old && old.answers && old.i > 0 && old.i < Q.length) {
+    team = old.team; practice = old.practice;
+    i = old.i; answers = old.answers;
+    $("start").hidden = true; $("play").hidden = false;
+    render();
+  }
+} catch (e) {}
+</script>
+</body>
+</html>
