@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1,
+ viewport-fit=cover">
+<title>20128 Review game · round 1 answers</title>
+<style>
+:root{
+  --navy:#253760; --blue:#4173B0; --light:#EAF0F8; --tint:#F3F7FC;
+  --ink:#1F2A3D; --grey:#5A6B85; --pale:#B9C8DE; --good:#1F8A4C;
+  --goodbg:#E8F5ED; --bg:#FFFFFF;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg); color:var(--ink);
+  font:400 16px/1.5 "Segoe UI",Calibri,system-ui,-apple-system,sans-serif}
+.band{background:var(--navy); color:#fff;
+  padding:13px max(16px,env(safe-area-inset-left,0px)) 13px
+          max(16px,env(safe-area-inset-right,0px));
+  display:flex; justify-content:space-between; align-items:baseline;
+  gap:12px; flex-wrap:wrap}
+.band b{font-size:17px}
+.band span{color:var(--pale); font-size:14px}
+main{max-width:820px; margin:0 auto;
+  padding:18px max(16px,env(safe-area-inset-left,0px)) 70px
+          max(16px,env(safe-area-inset-right,0px))}
+h1{font-size:25px; line-height:1.2; margin:4px 0 6px; color:var(--navy)}
+p{margin:0 0 12px}
+.muted{color:var(--grey); font-size:15px}
+.tools{position:sticky; top:0; z-index:5; background:#fff;
+  border-bottom:1px solid var(--light); display:flex; gap:8px;
+  flex-wrap:wrap; align-items:center;
+  padding:10px max(4px,env(safe-area-inset-left,0px))}
+input[type=search]{flex:1 1 200px; min-width:0; padding:10px 12px;
+  font:inherit; font-size:16px; border:1px solid var(--pale);
+  border-radius:9px; background:#fff; color:var(--ink)}
+select{padding:10px 12px; font:inherit; font-size:15px;
+  border:1px solid var(--pale); border-radius:9px; background:#fff;
+  color:var(--ink)}
+.q{border-left:4px solid var(--light); padding:2px 0 2px 14px;
+  margin:0 0 24px}
+.qh{font-weight:600; color:var(--navy); margin:0 0 4px; font-size:17px}
+.tag{display:inline-block; background:var(--light); color:var(--navy);
+  border-radius:999px; padding:2px 10px; font-size:12.5px;
+  font-weight:600; margin:0 0 8px}
+.opt{border:1px solid var(--light); background:var(--tint);
+  border-radius:10px; padding:9px 12px; margin:0 0 7px; font-size:15.5px;
+  display:flex; gap:10px; align-items:flex-start}
+.opt b{color:var(--blue); flex:0 0 auto}
+.opt.right{background:var(--goodbg); border-color:#BFE3CD}
+.opt.right b, .opt.right span{color:var(--good); font-weight:700}
+.why{font-size:15px; color:var(--grey); margin:8px 0 0}
+.why b{color:var(--navy)}
+details{margin:0 0 18px; border:1px solid var(--light); border-radius:12px;
+  padding:12px 16px; background:var(--tint)}
+summary{font-weight:700; color:var(--navy); cursor:pointer}
+.word{margin:8px 0 0; font-size:15px; line-height:1.45}
+.word b{color:var(--navy)}
+.foot{color:var(--grey); font-size:14px; margin-top:26px}
+a{color:var(--blue)}
+@media print{
+  .tools,.band{display:none} .q{page-break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<div class="band"><b>20128 Review game</b><span>Round 1 &middot; the
+ answers</span></div>
+<main>
+  <h1>Round 1: the 26 questions, with the answers</h1>
+  <p class="muted">The same questions as the quiz, in the same order. The
+    correct answer is in green and the line underneath says why. Use it to
+    revise after the game, or to check an answer you argued about.</p>
+  <p class="muted">Want to be tested instead?
+    <a href="../quiz/">Open the quiz</a> and tick practice mode: no clock,
+    no code, as many times as you like.</p>
+
+  <details><summary>Words you need</summary>
+    <div id="wordlist"></div></details>
+
+  <div class="tools">
+    <input id="find" type="search" placeholder="Search the questions"
+      autocomplete="off">
+    <select id="topic"><option value="">Every topic</option></select>
+  </div>
+  <p class="muted" id="count"></p>
+  <div id="list"></div>
+  <p class="foot">20128 Writing and Execution of Projects &middot; Grau en
+    Biologia &middot; Universitat de les Illes Balears</p>
+</main>
+
+<script>
+const Q = [{"n": 1, "u": "U2 Objectives", "q": "A group writes “Produce a final report” as its first objective. What is wrong with it?", "o": ["It belongs in the budget, not in the objectives", "Nothing. A report is a good objective", "It is a thing you hand in, not a change your project makes", "It does not say how many pages the report will have"], "a": 2, "w": "A deliverable is what you hand in. An objective is the change that happens because you handed it in."}, {"n": 2, "u": "U2 Objectives", "q": "Which one is an objective, and not an activity?", "o": ["Buy two GPS units and one quadrat", "Cut the cover of the invasive alga Caulerpa by 20 per cent on the transects", "Write the monitoring protocol", "Do twelve transects in Cala Blava"], "a": 1, "w": "An activity is work you do. An objective is a change you can measure outside the project."}, {"n": 3, "u": "U2 Indicators", "q": "An indicator only works at the end if you wrote three things at the start. Which three?", "o": ["Baseline, target and source", "Budget line, supplier and invoice number", "A graph, a table and a photo", "Title, author and date"], "a": 0, "w": "Without a baseline you cannot show a change. Without a source nobody can check your number."}, {"n": 4, "u": "U3 Invoicing", "q": "A company invoices a town hall 5,000 euro for an environmental report. How much IVA goes on the invoice?", "o": ["None. Public bodies do not pay IVA", "4 per cent, the super reduced rate", "10 per cent, the reduced rate", "21 per cent, the normal rate"], "a": 3, "w": "A report is a normal professional service. It makes no difference that the client is a public body."}, {"n": 5, "u": "U3 Invoicing", "q": "An association gives talks in schools. It also sells a workbook to the pupils. What happens with IVA?", "o": ["The talks and the workbooks are both exempt", "The talks can be exempt as teaching. The workbooks are goods, so they pay IVA", "Nothing is exempt, because the association charges money", "Both pay the reduced rate for culture"], "a": 1, "w": "The IVA law exempts the teaching. It does not exempt goods you sell with it."}, {"n": 6, "u": "U3 Invoicing", "q": "A self-employed biologist invoices a company for professional work. What retention appears on the invoice?", "o": ["19 per cent, the rate used for rent", "None. Retentions are only for employees", "15 per cent IRPF, or 7 per cent in the first years", "21 per cent IRPF, always"], "a": 2, "w": "The company keeps that money and pays it to the tax office for you, with modelo 111."}, {"n": 7, "u": "U3 Funding", "q": "What is the main difference between a grant and a service contract?", "o": ["A grant pays for your project and you show how you spent it. A contract buys a result and pays you for delivering it", "There is no real difference. Only the paperwork changes", "A grant is public money and a contract is private money", "A grant is always smaller than a contract"], "a": 0, "w": "The real difference is who chooses the objectives. In a contract, the client does."}, {"n": 8, "u": "U1 Professional framework", "q": "Why does a biologist join the professional association, the col·legi?", "o": ["It gives you a public job", "Every biology graduate has to join", "It replaces professional insurance", "Some clients and administrations need a registered biologist to sign a technical report"], "a": 3, "w": "It is about who can sign a technical report and take responsibility for it."}, {"n": 9, "u": "U4 Competences", "q": "A job advert asks for proof of project management. What is the best thing to put in your CV?", "o": ["One project, with your role, the dates, the budget and the result", "The words “excellent organisational skills”", "Your mark in this subject", "A list of the software you can use"], "a": 0, "w": "Show one real case. Adjectives prove nothing."}, {"n": 10, "u": "U6 Technology", "q": "What do TRL 1 to 3 mean?", "o": ["A product that is already on sale", "The basic idea, and proof that it works in the laboratory", "A prototype tested in real conditions", "The first production line"], "a": 1, "w": "TRL 9 is the other end: the system working in real conditions."}, {"n": 11, "u": "U6 Patents", "q": "What destroys the novelty of an invention?", "o": ["Describing it inside a grant proposal", "Filing the patent before you publish", "Signing a confidentiality agreement with a company", "Showing the result at a conference before you file the patent"], "a": 3, "w": "Any public communication before you file counts, including your own poster."}, {"n": 12, "u": "U7 Professional projects", "q": "You have to write a technical report for an administration. Where does its structure come from?", "o": ["From the journal where you want to publish it", "From the client's logo manual", "From the law or the pliego that governs the document", "From the last report you wrote"], "a": 2, "w": "Find the index the law or the pliego imposes before you write a single line."}, {"n": 13, "u": "U7 Authorisations", "q": "You need to sample a protected species in the Balearics. What should you plan for?", "o": ["No permit, if the sampling is for a university", "Spoken permission from the site manager", "Up to five months for the permit, and no answer means no", "Two weeks, and no answer means yes"], "a": 2, "w": "Here silence means refused. Ask early, or you lose the field season."}, {"n": 14, "u": "U7 Environmental assessment", "q": "A small project is not in Annex I, but it may affect a Natura 2000 site. What happens?", "o": ["It still goes to environmental assessment, through the simplified procedure", "The town hall decides alone", "It needs a patent", "Nothing. Only Annex I projects are assessed"], "a": 0, "w": "Annex II projects and anything that may affect a Natura 2000 site take the simplified route."}, {"n": 15, "u": "U7 Consultancy", "q": "What makes a consultancy project different from a research project?", "o": ["Consultancy is always shorter", "There is a client with a problem, a deadline and a budget, and success is a decision the client can defend", "Consultancy uses worse methods", "Consultancy never publishes"], "a": 1, "w": "The same biologist does both. What changes is the words and the deadlines."}, {"n": 16, "u": "U8 Educational projects", "q": "Before you work with school pupils, which document must you have?", "o": ["Registration with the professional association", "An insurance policy with the name of the school", "A teaching qualification", "A negative certificate from the Central Register of Sex Offenders"], "a": 3, "w": "Everyone who works with children needs it, inside or outside a school."}, {"n": 17, "u": "U8 Data", "q": "From what age can a minor in Spain give consent for their own personal data?", "o": ["12", "14", "16", "18"], "a": 1, "w": "Under 14 the parent or the guardian has to give it, in writing."}, {"n": 18, "u": "U9 Cooperation", "q": "In a cooperation proposal, what does sustainability mean?", "o": ["That the project uses recycled materials", "That the budget is balanced", "That the result keeps working after the money ends, and someone local looks after it", "That the project has an environmental certificate"], "a": 2, "w": "Funders read this part to see if they are buying a result or a dependency."}, {"n": 19, "u": "Closing", "q": "Your final report says: 12 workshops, 300 pupils. In the language of evaluation, what are those two numbers?", "o": ["Outputs", "Baselines", "Impacts", "Outcomes"], "a": 0, "w": "They count what you produced. The outcome is what changed for those pupils, and the impact is what stays after the money ends."}, {"n": 20, "u": "Closing", "q": "One budget line finishes 30 per cent above the proposal. What does the financial report need?", "o": ["A new invoice for the funder", "The line taken out of the report", "Nothing. Only the total matters", "A written explanation, and the change agreed with the funder"], "a": 3, "w": "Most funders let you move money between lines, in writing, and before you spend it."}, {"n": 21, "u": "Closing", "q": "Which one is a useful lesson learned?", "o": ["The weather was bad during the fieldwork", "We should have communicated better", "Permits took five months, so next time we apply before we send the proposal", "The team worked very well together"], "a": 2, "w": "A lesson learned says what someone will do differently, and when."}, {"n": 22, "u": "Dissemination", "q": "A dissemination plan says its audience is “the general public”. What is the problem?", "o": ["It should say “stakeholders” instead", "The general public is not an audience. You need named groups, each with its own channel and message", "It should be written in three languages", "Nothing. That reaches the most people"], "a": 1, "w": "If you cannot name your audience, you cannot reach it and you cannot count it."}, {"n": 23, "u": "Presentations", "q": "In a 90 second pitch, what goes in the first fifteen seconds?", "o": ["The methods and the sampling design", "The budget and where the money comes from", "Your name, your degree and your year", "The problem, and who has it"], "a": 3, "w": "If the room does not know whose problem it is, the rest does not matter."}, {"n": 24, "u": "Communication", "q": "Two weeks after you deliver a report, the client emails and asks for the raw data. What do you check first?", "o": ["What the contract says about who owns the data and who may publish it", "Whether the client has paid the last invoice", "Whether the data fits in an email", "Nothing. The data is yours and you keep it"], "a": 0, "w": "Ownership and publication are agreed in the contract, before the work starts. That is the clause biologists forget."}, {"n": 25, "u": "Standards", "q": "A UNE or ISO standard is voluntary. When does it become obligatory for you?", "o": ["When the standard is more than five years old", "Never. A standard is always voluntary", "When a law, a contract or a pliego cites it", "When you have the certificate"], "a": 2, "w": "The standard does not change. What changes is the document that points at it, and then it is binding."}, {"n": 26, "u": "U10 Public employment", "q": "In the CAIB examination for biologists the three exercises are eliminatory. What does that mean?", "o": ["You can repeat an exercise the following year", "If you fail one exercise you are out, and the rest are not marked", "The three marks are added and you need half of the total", "Only the third exercise counts"], "a": 1, "w": "That is why people prepare the first exercise first, and why the temario is public from the day the call is published."}];
+const WORDS = [["Activity", "Work you do, for example running a workshop."], ["Output", "What the work produces, for example 12 workshops for 300 pupils."], ["Outcome", "What changes for people, for example they can now name three invasive species."], ["Impact", "What is still there after the money ends."], ["Deliverable", "A thing you hand in: a report, a map, a database."], ["Objective", "The change your project wants to produce. Not a thing you hand in."], ["Baseline", "The value before the project starts."], ["Target", "The value you want to reach."], ["Indicator", "The number you measure to show the change, with its source."], ["Quote, presupuesto", "The price you offer the client, before the work."], ["Invoice, factura", "The document that asks for the money, after the work."], ["IVA", "Value added tax. Normally 21 per cent, added to your price."], ["IRPF retention", "Income tax your client keeps from your invoice and pays to the tax office for you."], ["Exempt", "No IVA on that item."], ["Grant, subvención", "Money for your project. You must show how you spent it."], ["Contract", "The client buys a result and pays you for it."], ["Justification", "The papers that prove how you spent the money."], ["Permit, authorisation", "Official permission you need before you start."], ["Negative silence", "If the administration does not answer, the answer is no."], ["Co-funding", "The part of the cost you pay yourself."]];
+const LET = "ABCD";
+const $ = (id) => document.getElementById(id);
+const el = (t, cls, txt) => { const e = document.createElement(t);
+  if (cls) e.className = cls; if (txt !== undefined) e.textContent = txt;
+  return e; };
+
+(function(){
+  const host = $("wordlist");
+  WORDS.forEach(([w, m]) => {
+    const p = el("p", "word");
+    p.appendChild(el("b", null, w + ". "));
+    p.appendChild(document.createTextNode(m));
+    host.appendChild(p);
+  });
+  const seen = [];
+  Q.forEach(q => { if (seen.indexOf(q.u) < 0) seen.push(q.u); });
+  seen.sort().forEach(u => {
+    const o = document.createElement("option");
+    o.value = u; o.textContent = u;
+    $("topic").appendChild(o);
+  });
+})();
+
+function paint(){
+  const needle = $("find").value.trim().toLowerCase();
+  const topic = $("topic").value;
+  const host = $("list");
+  host.textContent = "";
+  let shown = 0;
+  Q.forEach(q => {
+    if (topic && q.u !== topic) return;
+    if (needle) {
+      const hay = (q.q + " " + q.o.join(" ") + " " + q.w).toLowerCase();
+      if (hay.indexOf(needle) < 0) return;
+    }
+    shown += 1;
+    const box = el("div", "q");
+    box.appendChild(el("div", "tag", q.u));
+    box.appendChild(el("p", "qh", q.n + ". " + q.q));
+    q.o.forEach((o, j) => {
+      const row = el("div", "opt" + (j === q.a ? " right" : ""));
+      row.appendChild(el("b", null, LET[j]));
+      row.appendChild(el("span", null, o));
+      box.appendChild(row);
+    });
+    const why = el("p", "why");
+    why.appendChild(el("b", null, "Why. "));
+    why.appendChild(document.createTextNode(q.w));
+    box.appendChild(why);
+    host.appendChild(box);
+  });
+  $("count").textContent = shown === Q.length
+    ? Q.length + " questions"
+    : shown + " of " + Q.length + " questions";
+}
+
+$("find").addEventListener("input", paint);
+$("topic").addEventListener("change", paint);
+paint();
+</script>
+</body>
+</html>
